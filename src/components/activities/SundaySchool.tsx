@@ -1,5 +1,6 @@
 import InfoRow from '../InfoRow';
 import SSTeachingSchedule from './SSTeachingSchedule';
+import { SUNDAYSCHOOLPRESIDENCY } from '../../data/SundaySchoolData';
 
 const SundaySchool = () => {
   const comeFollowMe =
@@ -10,14 +11,12 @@ const SundaySchool = () => {
       <h2>Sunday School</h2>
 
       <h3 className='info-section-header'>Presidency</h3>
-      <InfoRow label='President' value='Jimmy MacDougall' />
-      <InfoRow label='1st Counselor' value='Brian Hall' />
-      <InfoRow label='2nd Counselor' value='Adam Jacobson' />
-      <InfoRow label='Secretary' value='Kyle Shupe' />
+      {SUNDAYSCHOOLPRESIDENCY.map(({ id, calling, name }) => (
+        <InfoRow key={id} label={calling} value={name} />
+      ))}
 
       <h3 className='info-section-header'>Meeting Info</h3>
-      <InfoRow label='Schedule' value='1st & 3rd Sundays' />
-      <InfoRow label='Class Time' value='9:40 AM – 10:30 AM' />
+      <InfoRow label='Class Time' value='9:35 AM – 10:00 AM' />
 
       <p className='activity-note'>
         Lesson resources can be found at the{' '}

@@ -1,22 +1,32 @@
 import InfoRow from '../InfoRow';
 import { Table } from 'semantic-ui-react';
-import { PRIMARYCLASSES, PrimaryClassType } from '../../data/PrimaryData';
+import { PRIMARYCLASSES, PrimaryClassType, PRIMARYPRESIDENCY } from '../../data/PrimaryData';
 
 const Primary = () => {
   return (
     <>
       <div className='activities'>
-        <h2>Primary</h2>
+        <h2 className='activity-page-title'>Primary</h2>
 
-        <h3 className='info-section-header'>Presidency</h3>
-        <InfoRow label='President' value='Karson Hall' />
-        <InfoRow label='1st Counselor' value='Ellie Jeppsen' />
-        <InfoRow label='2nd Counselor' value='Gina Colby' />
-        <InfoRow label='Secretary' value='Jodee Baltazar' />
+        <div className='activity-panels'>
+          <section className='activity-panel'>
+            <h3 className='info-section-header'>Presidency</h3>
+            {PRIMARYPRESIDENCY.map(({ id, calling, name }) => (
+              <InfoRow key={id} label={calling} value={name} />
+            ))}
+          </section>
 
-        <h3 className='info-section-header'>Upcoming Activities</h3>
-        <InfoRow label='Activities' value='TBD' />
+          <section className='activity-panel activity-panel--compact'>
+            <h3 className='info-section-header'>Upcoming Activities</h3>
+            <InfoRow
+              label='Activities'
+              value='TBD'
+              className='info-row--compact'
+            />
+          </section>
+        </div>
       </div>
+
       <div className='general-conference mt-large' style={{ overflowX: 'auto' }}>
         <Table celled basic='very'>
           <Table.Header>

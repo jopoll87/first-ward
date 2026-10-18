@@ -27,26 +27,72 @@ export const YOUNGWOMENSPRESIDENCY = [
   },
 ];
 
-export const YWCLASSPRESIDENCY = [
+export const GATHERERSOFLIGHT = [
   {
     id: 1,
-    calling: 'Class President',
-    name: 'Allie Nielson',
+    calling: 'Gatherers of Light President',
+    name: 'Kaia Baldwin',
   },
   {
     id: 2,
-    calling: 'Class 1st Counselor',
+    calling: 'Gatherers of Light 1st Counselor',
+    name: 'Sylvie Keetch',
+  },
+  {
+    id: 3,
+    calling: 'Gatherers of Light 2nd Counselor',
+    name: 'Emmee Poll',
+  },
+  {
+    id: 4,
+    calling: 'Gatherers of Light Secretary',
+    name: 'Natylie Dickson',
+  },
+];
+
+export const MESSENGERSOFHOPE = [
+  {
+    id: 1,
+    calling: 'Messengers of Hope President',
+    name: 'Adalin Ferre',
+  },
+  {
+    id: 2,
+    calling: 'Messengers of Hope 1st Counselor',
     name: 'Halley Miller',
   },
   {
     id: 3,
-    calling: 'Class 2nd Counselor',
-    name: 'Natylie Dickson',
+    calling: 'Messengers of Hope 2nd Counselor',
+    name: 'Brinlee Bench',
+  },
+  // {
+  //   id: 4,
+  //   calling: 'Messengers of Hope Secretary',
+  //   name: 'Natylie Dickson',
+  // },
+];
+
+export const BUILDERSOFFAITH = [
+  {
+    id: 1,
+    calling: 'Builders of Faith President',
+    name: 'Charlote Jeppsen',
+  },
+  {
+    id: 2,
+    calling: 'Builders of Faith 1st Counselor',
+    name: 'Brooke Bench',
+  },
+  {
+    id: 3,
+    calling: 'Builders of Faith 2nd Counselor',
+    name: 'Kamrynn Poole',
   },
   {
     id: 4,
-    calling: 'Class Secretary',
-    name: 'Sylvie Keetch',
+    calling: 'Builders of Faith Secretary',
+    name: 'Eleanor Olson',
   },
 ];
 

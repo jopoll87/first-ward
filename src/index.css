@@ -1,7 +1,12 @@
-
 /* ===========================
    Global Styles
 =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   font-family: 'Fira Code', monospace;
   line-height: 1.5;
@@ -64,18 +69,21 @@ hr {
 }
 
 .info {
-  max-width: 960px;
-  margin: 2rem auto;
-  padding: 1.5rem 2rem;
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  max-width: 1100px;
+  margin: 2rem auto 3rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  background-color: #f9f7f3;
+  border: 1px solid #e1d8ca;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(31, 54, 61, 0.06);
   color: #1f363d;
 }
 
-.info h2 {
+.general-info-title {
+  margin: 0.25rem 0 1.5rem;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  color: #1f363d;
 }
 
 .info h3:not(.info-section-header) {
@@ -88,18 +96,27 @@ hr {
   font-size: 1.1rem;
 }
 
+.info-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e4dfd5;
+  border-radius: 12px;
+  padding: 1rem 1rem 0.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(31, 54, 61, 0.04);
+}
+
 /* ===========================
    General Info Rows
 =========================== */
 .info-section-header {
-  font-size: 0.95rem;
-  font-weight: bold;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: #8a4742;
   border-left: 3px solid #8a4742;
-  padding-left: 0.65rem;
-  margin: 1.25rem 0 0.6rem;
+  padding-left: 0.7rem;
+  margin: 0 0 0.8rem;
   text-align: left;
   /* reset h3 browser defaults */
   font-family: inherit;
@@ -114,11 +131,14 @@ hr {
 }
 
 .info-row {
-  display: flex;
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px dotted #d4c9a8;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e8e0d2;
 }
 
 .info-row:last-child {
@@ -126,43 +146,74 @@ hr {
 }
 
 .info-row-label {
+  min-width: 0;
+  width: 100%;
   font-size: 1rem;
-  font-weight: bold;
+  font-weight: 600;
   color: #8a4742;
-  min-width: 195px;
-  flex-shrink: 0;
+  justify-self: start;
 }
 
 .info-row-value {
-  font-size: 1.1rem;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1.05rem;
   color: #1f363d;
-  font-weight: normal;
+  font-weight: 400;
+  justify-self: start;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.info-row-value br {
+  display: block;
+  content: '';
+  margin: 0.1rem 0;
 }
 
 .info-divider {
-  margin: 1.5rem -2rem;
-  background-color: #f5f0e8;
-  border-top: 1px solid #d4c9a8;
-  border-bottom: 1px solid #d4c9a8;
+  margin: 1.25rem 0 1rem;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 71, 66, 0.08),
+    rgba(138, 71, 66, 0.02)
+  );
+  border: 1px solid #e0d7c6;
+  border-radius: 999px;
   text-align: center;
-  padding: 0.6rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.22em;
+  padding: 0.7rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #8a4742;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+  .info {
+    padding: 1rem 1rem 1.25rem;
+  }
+
   .info-row {
-    flex-direction: column;
-    gap: 0.1rem;
-    padding: 0.5rem 0;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
   }
 
   .info-row-label {
     min-width: unset;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .info-row-value {
+    font-size: 0.95rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 }
 
@@ -173,8 +224,6 @@ hr {
 .christmas a {
   font-weight: bolder;
 }
-
-
 
 /* ===========================
    Footer
@@ -237,6 +286,76 @@ button {
 =========================== */
 .activities {
   padding-top: 20px;
+}
+
+.activity-page-title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: #1f363d;
+}
+
+.activity-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.activity-panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dfe2d2;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(31, 54, 61, 0.06);
+}
+
+.activity-panel--compact {
+  padding-bottom: 0.75rem;
+}
+
+.info-section-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8a4742;
+  border-left: 3px solid #8a4742;
+  padding-left: 0.7rem;
+  margin: 0 0 0.85rem;
+  text-align: left;
+  /* reset h3 browser defaults */
+  font-family: inherit;
+  line-height: normal;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.6fr) minmax(200px, 1fr);
+  column-gap: 1.5rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e8e1d1;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #8a4742;
+  justify-self: start;
+}
+
+.info-row-value {
+  font-size: 1.05rem;
+  color: #1f363d;
+  font-weight: 400;
+  justify-self: start;
+}
+
+.info-row--compact {
+  padding-top: 0.3rem;
 }
 
 .activity-buttons {
@@ -441,7 +560,7 @@ button {
   margin: 0 auto 2rem;
   background: #fdfcf8;
   border: 1px solid #d4c9a8;
-  border-radius: 4px;
+  border-radius: 16px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
   overflow: hidden;
   font-family: Georgia, 'Times New Roman', serif;
@@ -649,4 +768,37 @@ button {
 
 .schedule-link:hover {
   color: #60322e;
+}
+
+@media (max-width: 600px) {
+  .info-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .info-row-label {
+    min-width: 0;
+    width: auto;
+    font-size: 0.8rem;
+  }
+
+  .info-row-value {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .activity-buttons > div {
+    width: 100%;
+  }
+
+  .general-conference {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .conference-center > .general-conference {
+    width: 100%;
+  }
 }

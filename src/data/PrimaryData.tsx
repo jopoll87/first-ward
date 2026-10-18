@@ -44,7 +44,7 @@ export const PRIMARYCLASSES = [
   {
     id: 2,
     course: 'CTR 5',
-    teachers: 'Thomas & Carina Love',
+    teachers: 'Kalan & Sydney Leavitt',
     classroom: 'Classroom 8',
   },
   {
@@ -62,13 +62,13 @@ export const PRIMARYCLASSES = [
   {
     id: 5,
     course: 'Valiant 8',
-    teachers: 'Julianne Higgs & Kelly Johnson',
+    teachers: 'Sarah Dickson, Julianne Higgs, & Kelly Johnson',
     classroom: 'Classroom 15',
   },
   {
     id: 6,
     course: 'Valiant 9',
-    teachers: 'Sarah Dickson & Bonnie Strazz',
+    teachers: 'Sara & Shane Cooper',
     classroom: 'Classroom 18',
   },
   {

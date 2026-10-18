@@ -25,22 +25,22 @@ export const SUNDAYSCHOOLPRESIDENCY = [
   {
     id: 1,
     calling: 'President',
-    name: 'Jimmy MacDougall',
+    name: 'Jenne Talbot',
   },
   {
     id: 2,
     calling: '1st Counselor',
-    name: 'Brian Hall',
+    name: 'Kristina Richardson',
   },
   {
     id: 3,
     calling: '2nd Counselor',
-    name: 'Adam Jacobson',
+    name: 'Carina Love',
   },
   {
     id: 4,
     calling: 'Secretary',
-    name: 'Kyle Shupe',
+    name: 'Kenzie Esplin',
   }
 ]
 
@@ -180,7 +180,7 @@ export const YOUTHTEACHING = [
   {
     id: 3,
     class: 'Course 14 & 15',
-    teachers: 'Grace & Jaden Pacheco',
+    teachers: 'Ellie & Mckay Spencer',
     classroom: 'Room #13',
   },
   {

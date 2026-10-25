@@ -47,94 +47,94 @@ export const SUNDAYSCHOOLPRESIDENCY = [
 export const ADULTTEACHINGSCHEDULE = [
   {
     id: 1,
-    date: 'September 6',
-    teacher1: 'Mike Poll',
-    teacher1Classroom: 'Relief Society',
-    teacher2: 'Jenne Talbot',
-    teacher2Classroom: 'Young Women',
-    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/36?lang=eng'
+    date: 'October 25',
+    teacher1: 'Krista Funk',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Terry Bybee',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/43?lang=eng'
   },
   {
     id: 2,
-    date: 'September 13',
-    teacher1: 'Terry Bybee',
-    teacher1Classroom: 'Relief Society',
-    teacher2: 'Jenne Talbot',
-    teacher2Classroom: 'Young Women',
-    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/37?lang=eng'
+    date: 'November 1',
+    teacher1: 'Kaylee McKay',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Mike Poll',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/44?lang=eng'
   },
   {
     id: 3,
-    date: 'September 20',
-    teacher1: 'Mike Poll',
-    teacher1Classroom: 'Relief Society',
-    teacher2: 'Jenne Talbot',
-    teacher2Classroom: 'Young Women',
-    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/38?lang=eng'
+    date: 'November 8',
+    teacher1: 'Krista Funk',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Terry Bybee',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/45?lang=eng'
   },
   {
     id: 4,
-    date: 'September 27',
-    teacher1: 'Terry Bybee',
-    teacher1Classroom: 'Relief Society',
-    teacher2: 'Jenne Talbot',
-    teacher2Classroom: 'Young Women',
-    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/39?lang=eng'
+    date: 'November 15',
+    teacher1: 'Kaylee McKay',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Mike Poll',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/46?lang=eng'
   },
   {
     id: 5,
-    date: 'October 4',
-    teacher1: 'No Lessson',
-    teacher1Classroom: 'General Conference',
+    date: 'November 22',
+    teacher1: 'Krista Funk',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Terry Bybee',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/47?lang=eng'
+  },
+  {
+    id: 6,
+    date: 'November 29',
+    teacher1: 'No Lesson',
+    teacher1Classroom: '5th Sunday',
     teacher2: 'No Lesson',
-    teacher2Classroom: 'General Conference',
+    teacher2Classroom: '5th Sunday',
     lessonLink: ''
   },
-  // {
-  //   id: 6,
-  //   date: 'October 11',
-  //   teacher1: '',
-  //   teacher1Classroom: 'Relief Society',
-  //   teacher2: 'Jenne Talbot',
-  //   teacher2Classroom: 'Young Women',
-  //   lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/41?lang=eng'
-  // },
-  // {
-  //   id: 7,
-  //   date: 'October 18',
-  //   teacher1: '',
-  //   teacher1Classroom: 'Relief Society',
-  //   teacher2: 'Jenne Talbot',
-  //   teacher2Classroom: 'Young Women',
-  //   lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/42?lang=eng'
-  // },
-  // {
-  //   id: 8,
-  //   date: 'October 25',
-  //   teacher1: '',
-  //   teacher1Classroom: 'Relief Society',
-  //   teacher2: 'Jenne Talbot',
-  //   teacher2Classroom: 'Young Women',
-  //   lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/43?lang=eng'
-  // },
-  // {
-  //   id: 9,
-  //   date: 'November 1',
-  //   teacher1: '',
-  //   teacher1Classroom: 'Relief Society',
-  //   teacher2: 'Jenne Talbot',
-  //   teacher2Classroom: 'Young Women',
-  //   lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/44?lang=eng'
-  // },
-  // {
-  //   id: 10,
-  //   date: 'November 8',
-  //   teacher1: '',
-  //   teacher1Classroom: 'Relief Society',
-  //   teacher2: 'Jenne Talbot',
-  //   teacher2Classroom: 'Young Women',
-  //   lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/44?lang=eng'
-  // },
+  {
+    id: 7,
+    date: 'December 6',
+    teacher1: 'Kaylee McKay',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Mike Poll',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/49?lang=eng'
+  },
+  {
+    id: 8,
+    date: 'December 13',
+    teacher1: 'No Lesson',
+    teacher1Classroom: 'Stake Conference',
+    teacher2: 'No Lesson',
+    teacher2Classroom: 'Stake Conference',
+    lessonLink: ''
+  },
+  {
+    id: 9,
+    date: 'December 20',
+    teacher1: 'No Lesson',
+    teacher1Classroom: 'Christmas',
+    teacher2: 'No Lesson',
+    teacher2Classroom: 'Christmas',
+    lessonLink: ''
+  },
+  {
+    id: 10,
+    date: 'December 27',
+    teacher1: 'Krista Funk',
+    teacher1Classroom: 'Young Women',
+    teacher2: 'Terry Bybee',
+    teacher2Classroom: 'Relief Society',
+    lessonLink: 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/52?lang=eng'
+  },
   // {
   //   id: 11,
   //   date: 'November 15',

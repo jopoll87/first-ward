@@ -39,6 +39,257 @@ a:hover {
 }
 
 /* ===========================
+   Navigation Bar
+=========================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #8a4742;
+  box-shadow: 0 2px 10px rgba(31, 54, 61, 0.2);
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  position: relative;
+}
+
+.navbar-brand,
+.navbar-brand:hover {
+  color: #f2efe4;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navbar-menu a,
+.navbar-dropdown-toggle {
+  display: block;
+  color: #f2efe4;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  line-height: 1.5;
+}
+
+.navbar-menu a:hover,
+.navbar-dropdown-toggle:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-menu > li > a.active,
+.navbar-dropdown-toggle.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-dropdown .caret {
+  font-size: 0.8em;
+  margin-left: 0.2rem;
+}
+
+.navbar-dropdown-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 220px;
+  background-color: #f9f7f3;
+  border: 1px solid #e1d8ca;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(31, 54, 61, 0.18);
+}
+
+.navbar-dropdown.open .navbar-dropdown-menu {
+  display: block;
+}
+
+.navbar-dropdown-menu a {
+  color: #1f363d;
+  padding: 0.5rem 0.8rem;
+}
+
+.navbar-dropdown-menu a:hover {
+  color: #8a4742;
+  background-color: #f2efe4;
+}
+
+.navbar-dropdown-menu a.active {
+  color: #8a4742;
+  font-weight: 700;
+  background-color: #f2efe4;
+}
+
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+}
+
+.navbar-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: #f2efe4;
+  border-radius: 2px;
+}
+
+@media screen and (max-width: 819px) {
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background-color: #8a4742;
+    box-shadow: 0 8px 16px rgba(31, 54, 61, 0.2);
+  }
+
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-dropdown-toggle {
+    width: 100%;
+    text-align: left;
+  }
+
+  .navbar-dropdown-menu {
+    position: static;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    box-shadow: none;
+    margin: 0.25rem 0 0.25rem 1rem;
+  }
+
+  .navbar-dropdown-menu a,
+  .navbar-dropdown-menu a:hover,
+  .navbar-dropdown-menu a.active {
+    color: #f2efe4;
+    background: none;
+  }
+
+  .navbar-dropdown-menu a.active {
+    text-decoration: underline;
+  }
+}
+
+/* ===========================
+   Home Page
+=========================== */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+}
+
+.home-card {
+  display: block;
+  padding: 1.5rem;
+  background-color: #f9f7f3;
+  border: 1px solid #e1d8ca;
+  border-top: 4px solid #8a4742;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 54, 61, 0.06);
+  color: #1f363d;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-card:hover {
+  color: #1f363d;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(31, 54, 61, 0.12);
+}
+
+.home-card h2 {
+  margin: 0 0 0.5rem;
+  color: #8a4742;
+  font-size: 1.4rem;
+}
+
+.home-card p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ===========================
+   Activities Sub-navigation
+=========================== */
+.activity-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.activity-nav a {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #1f363d;
+  color: #1f363d;
+  font-size: 0.98rem;
+}
+
+.activity-nav a:hover {
+  background-color: #e9e4d6;
+  color: #1f363d;
+}
+
+.activity-nav a.active {
+  background-color: #1f363d;
+  color: #f2efe4;
+}
+
+.activities-empty {
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+/* ===========================
    Header
 =========================== */
 .header {
@@ -59,7 +310,7 @@ a:hover {
 =========================== */
 main {
   width: 95%;
-  margin: 3rem auto;
+  margin: 2rem auto 3rem;
   align-items: center;
 }
 
@@ -257,31 +508,6 @@ button {
 }
 
 /* ===========================
-   Main Buttons
-=========================== */
-.main-buttons {
-  display: block;
-}
-
-.main-buttons button {
-  background-color: #8a4742;
-  color: #f2efe4;
-  padding: 0.75rem 0.5rem;
-  font-size: 1.3rem;
-  margin: 0.15rem auto;
-}
-
-.main-buttons button:hover {
-  background-color: #7c403c;
-}
-
-.main-buttons button.active {
-  background-color: #7c403c;
-  outline: 2px solid #f2efe4;
-  outline-offset: -3px;
-}
-
-/* ===========================
    Activity Buttons
 =========================== */
 .activities {
@@ -358,36 +584,6 @@ button {
   padding-top: 0.3rem;
 }
 
-.activity-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  margin-top: 20px;
-}
-
-.activity-buttons > div {
-  width: 80%;
-}
-
-.activity-buttons button {
-  width: 100%;
-  background-color: #1f363d;
-  color: #f2efe4;
-  padding: 0.4rem 1rem;
-  font-size: 1.1rem;
-}
-
-.activity-buttons button:hover {
-  background-color: #294851;
-}
-
-.activity-buttons button.active {
-  background-color: #294851;
-  outline: 2px solid #f2efe4;
-  outline-offset: -3px;
-}
 
 /* ===========================
    Responsive Styles
@@ -436,40 +632,7 @@ button {
     line-height: 1.1;
   }
 
-  /* Main buttons in row */
-  .main-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
 
-  .main-buttons button {
-    height: 50px;
-    padding: 0.75rem 0.75rem;
-    font-size: 1.25rem;
-  }
-
-  /* Activity buttons in row */
-  .activity-buttons {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding-top: 1rem;
-  }
-
-  .activity-buttons > div {
-    flex: 1 1 150px;
-    max-width: 200px;
-    display: flex;
-  }
-
-  .activity-buttons button {
-    flex: 1;
-    height: 50px;
-  }
 
   .activities h3:not(.info-section-header) {
     text-align: center;
@@ -516,10 +679,6 @@ button {
     width: 100%;
   }
 
-  .main-buttons button {
-    width: 100%;
-    margin-bottom: 0.5rem;
-  }
 
   .general-conference {
     width: 100%;
@@ -789,9 +948,6 @@ button {
     word-break: break-word;
   }
 
-  .activity-buttons > div {
-    width: 100%;
-  }
 
   .general-conference {
     min-width: 0;

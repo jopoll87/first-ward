@@ -1,4 +1,4 @@
-import { Icon, Table } from 'semantic-ui-react';
+import { ExternalLinkIcon } from '../Icons';
 import {
   ADULTTEACHINGSCHEDULE,
   AdultSundaySchoolTeachingType,
@@ -21,27 +21,27 @@ const SSTeachingSchedule = () => {
 
   return (
     <>
-      <h3 className='info-section-header'>Adult Sunday School — 2026 Old Testament</h3>
-      <div className='general-conference' style={{ overflowX: 'auto' }}>
-        <Table celled basic='very'>
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell>Date</Table.HeaderCell>
-              <Table.HeaderCell>Class #1</Table.HeaderCell>
-              <Table.HeaderCell>Class #2</Table.HeaderCell>
-              <Table.HeaderCell>Link</Table.HeaderCell>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
+      <div className='activity-schedule'>
+        <h3 className='info-section-header'>Adult Sunday School — 2026 Old Testament</h3>
+        <table className='data-table'>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Class #1</th>
+              <th>Class #2</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
             {ADULTTEACHINGSCHEDULE.map((week: AdultSundaySchoolTeachingType) => (
-              <Table.Row
+              <tr
                 key={week.id}
                 className={week.id === currentWeekId ? 'schedule-row-current' : ''}
               >
-                <Table.Cell>{week.date}</Table.Cell>
-                <Table.Cell>{week.teacher1} — {week.teacher1Classroom}</Table.Cell>
-                <Table.Cell>{week.teacher2} — {week.teacher2Classroom}</Table.Cell>
-                <Table.Cell>
+                <td data-label='Date' className='data-table-title'>{week.date}</td>
+                <td data-label='Class #1'>{week.teacher1} — {week.teacher1Classroom}</td>
+                <td data-label='Class #2'>{week.teacher2} — {week.teacher2Classroom}</td>
+                <td data-label='Lesson'>
                   {week.lessonLink && (
                     <a
                       href={week.lessonLink}
@@ -50,36 +50,36 @@ const SSTeachingSchedule = () => {
                       className='schedule-link'
                       aria-label={`Lesson for ${week.date}`}
                     >
-                      <Icon name='external alternate' />
+                      <ExternalLinkIcon />
                     </a>
                   )}
-                </Table.Cell>
-              </Table.Row>
+                </td>
+              </tr>
             ))}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       </div>
 
-      <h3 className='info-section-header schedule-section-gap'>Youth Sunday School — 2026 Old Testament</h3>
-      <div className='general-conference' style={{ overflowX: 'auto' }}>
-        <Table celled basic='very'>
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell>Class</Table.HeaderCell>
-              <Table.HeaderCell>Teachers</Table.HeaderCell>
-              <Table.HeaderCell>Classroom</Table.HeaderCell>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
+      <div className='activity-schedule'>
+        <h3 className='info-section-header'>Youth Sunday School — 2026 Old Testament</h3>
+        <table className='data-table'>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Teachers</th>
+              <th>Classroom</th>
+            </tr>
+          </thead>
+          <tbody>
             {YOUTHTEACHING.map((course: YouthSundaySchoolTeachingType) => (
-              <Table.Row key={course.id}>
-                <Table.Cell>{course.class}</Table.Cell>
-                <Table.Cell>{course.teachers}</Table.Cell>
-                <Table.Cell>{course.classroom}</Table.Cell>
-              </Table.Row>
+              <tr key={course.id}>
+                <td data-label='Class' className='data-table-title'>{course.class}</td>
+                <td data-label='Teachers'>{course.teachers}</td>
+                <td data-label='Classroom'>{course.classroom}</td>
+              </tr>
             ))}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
+import RouteEffects from './components/RouteEffects';
 import Home from './components/Home';
 import GeneralInfo from './components/GeneralInfo';
 import Program from './components/Program';
@@ -17,7 +17,7 @@ import WardMission from './components/activities/WardMission';
 function App() {
   return (
     <>
-      <ScrollToTop />
+      <RouteEffects />
       <header>
         <NavBar />
       </header>

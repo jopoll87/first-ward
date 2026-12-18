@@ -1,5 +1,4 @@
 import InfoRow from '../InfoRow';
-import { Table } from 'semantic-ui-react';
 import { PRIMARYCLASSES, PrimaryClassType, PRIMARYPRESIDENCY } from '../../data/PrimaryData';
 
 const Primary = () => {
@@ -27,28 +26,26 @@ const Primary = () => {
         </div>
       </div>
 
-      <div className='general-conference mt-large' style={{ overflowX: 'auto' }}>
-        <Table celled basic='very'>
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell colSpan={3}>Primary Classes</Table.HeaderCell>
-            </Table.Row>
-            <Table.Row>
-              <Table.HeaderCell>Class</Table.HeaderCell>
-              <Table.HeaderCell>Teachers</Table.HeaderCell>
-              <Table.HeaderCell>Classroom</Table.HeaderCell>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
+      <div className='activity-schedule'>
+        <h3 className='info-section-header'>Primary Classes</h3>
+        <table className='data-table'>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Teachers</th>
+              <th>Classroom</th>
+            </tr>
+          </thead>
+          <tbody>
             {PRIMARYCLASSES.map((course: PrimaryClassType) => (
-              <Table.Row key={course.id}>
-                <Table.Cell>{course.course}</Table.Cell>
-                <Table.Cell>{course.teachers}</Table.Cell>
-                <Table.Cell>{course.classroom}</Table.Cell>
-              </Table.Row>
+              <tr key={course.id}>
+                <td data-label='Class' className='data-table-title'>{course.course}</td>
+                <td data-label='Teachers'>{course.teachers}</td>
+                <td data-label='Classroom'>{course.classroom}</td>
+              </tr>
             ))}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       </div>
     </>
   );

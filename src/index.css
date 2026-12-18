@@ -8,8 +8,9 @@
 }
 
 :root {
-  font-family: 'Fira Code', monospace;
-  line-height: 1.5;
+  font-family: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4285em;
   font-weight: 400;
 
   color-scheme: light dark;
@@ -26,6 +27,52 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.28571429em;
+  margin: calc(2rem - 0.1428571428571429em) 0 1rem;
+  padding: 0;
+}
+
+h1 {
+  min-height: 1rem;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.71428571rem;
+}
+
+h3 {
+  font-size: 1.28571429rem;
+}
+
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child,
+h5:first-child {
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 1em;
+  line-height: 1.4285em;
+}
+
+p:first-child {
+  margin-top: 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
 }
 
 a {
@@ -356,74 +403,11 @@ hr {
   box-shadow: 0 2px 8px rgba(31, 54, 61, 0.04);
 }
 
-/* ===========================
-   General Info Rows
-=========================== */
-.info-section-header {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #8a4742;
-  border-left: 3px solid #8a4742;
-  padding-left: 0.7rem;
-  margin: 0 0 0.8rem;
-  text-align: left;
-  /* reset h3 browser defaults */
-  font-family: inherit;
-  line-height: normal;
-}
-
 .activities-subtitle {
   font-size: 0.9rem;
   color: #6b5e52;
   margin: -0.5rem 0 1rem;
   font-style: italic;
-}
-
-.info-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 1.25rem;
-  align-items: center;
-  width: 100%;
-  max-width: 100%;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e8e0d2;
-}
-
-.info-row:last-child {
-  border-bottom: none;
-}
-
-.info-row-label {
-  min-width: 0;
-  width: 100%;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #8a4742;
-  justify-self: start;
-}
-
-.info-row-value {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  font-size: 1.05rem;
-  color: #1f363d;
-  font-weight: 400;
-  justify-self: start;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  white-space: normal;
-}
-
-.info-row-value br {
-  display: block;
-  content: '';
-  margin: 0.1rem 0;
 }
 
 .info-divider {
@@ -448,32 +432,6 @@ hr {
   .info {
     padding: 1rem 1rem 1.25rem;
   }
-
-  .info-row {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-    padding: 0.65rem 0;
-  }
-
-  .info-row-label {
-    min-width: unset;
-    font-size: 0.8rem;
-  }
-
-  .info-row-value {
-    font-size: 0.95rem;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
-.christmas {
-  text-align: center;
-}
-
-.christmas a {
-  font-weight: bolder;
 }
 
 /* ===========================
@@ -538,6 +496,9 @@ button {
   padding-bottom: 0.75rem;
 }
 
+/* ===========================
+   Section Headers & Info Rows
+=========================== */
 .info-section-header {
   font-size: 0.8rem;
   font-weight: 700;
@@ -555,6 +516,7 @@ button {
 
 .info-row {
   display: grid;
+  width: 100%;
   grid-template-columns: minmax(260px, 1.6fr) minmax(200px, 1fr);
   column-gap: 1.5rem;
   align-items: center;
@@ -578,33 +540,34 @@ button {
   color: #1f363d;
   font-weight: 400;
   justify-self: start;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.info-row-value br {
+  display: block;
+  content: '';
+  margin: 0.1rem 0;
 }
 
 .info-row--compact {
   padding-top: 0.3rem;
 }
 
-
 /* ===========================
    Responsive Styles
 =========================== */
 
-.general-conference table {
-  margin-top: 30px;
+.activity-schedule {
+  margin-top: 2rem;
 }
 
-.general-conference.mt-large table {
-  margin-top: 80px;
+.activity-schedule + .activity-schedule {
+  margin-top: 2.5rem;
 }
 
-.conference-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.closing-hymn-section {
-  margin-top: 10px;
+.activity-panel .activity-note {
+  margin-bottom: 0.25rem;
 }
 
 @media screen and (min-width: 820px) {
@@ -632,46 +595,11 @@ button {
     line-height: 1.1;
   }
 
-
-
   .activities h3:not(.info-section-header) {
     text-align: center;
     padding-top: 1rem;
   }
 
-  /* Teaching schedule */
-  .teaching-schedule {
-    display: flex;
-    justify-content: space-evenly;
-  }
-
-  .teaching-schedule button {
-    background-color: #8a4742;
-    color: #f2efe4;
-    padding: 0.25rem 0.75rem;
-  }
-
-  .teaching-schedule button:hover {
-    background-color: #7c403c;
-  }
-
-  .teaching-schedule-table {
-    margin: auto;
-    padding-top: 2rem;
-  }
-
-  .teaching-schedule-table td {
-    padding: 0.25rem 2rem;
-  }
-
-  #general-info-close {
-    margin: 1.5rem 0 0 18.75rem;
-  }
-
-  .general-conference {
-    width: 90%;
-    margin: auto;
-  }
 }
 
 @media screen and (max-width: 819px) {
@@ -679,20 +607,11 @@ button {
     width: 100%;
   }
 
-
-  .general-conference {
-    width: 100%;
-    margin: auto;
-  }
 }
 
 @media screen and (min-width: 1500px) {
   .header img {
     width: 50%;
-  }
-  .general-conference {
-    width: 80%;
-    margin: auto;
   }
 }
 
@@ -701,10 +620,6 @@ button {
     width: 35%;
   }
 
-  .general-conference {
-    width: 60%;
-    margin: auto;
-  }
 }
 
 /* ===========================
@@ -828,25 +743,6 @@ button {
   font-family: Georgia, 'Times New Roman', serif;
 }
 
-.program-speakers {
-  padding: 1.25rem 2rem;
-  text-align: center;
-}
-
-.program-speakers p {
-  margin: 0.5rem 0;
-  font-size: 1.02rem;
-  color: #2c1f1f;
-  font-family: Georgia, 'Times New Roman', serif;
-}
-
-.program-intermediate {
-  font-style: italic;
-  font-size: 0.88rem !important;
-  color: #7a6b6b !important;
-  margin: 0.2rem 0 !important;
-}
-
 .program-fast {
   padding: 1.5rem 2rem;
   text-align: center;
@@ -880,9 +776,6 @@ button {
     padding: 0 1.25rem 0.75rem;
   }
 
-  .program-speakers {
-    padding: 1rem 1.25rem;
-  }
 }
 
 /* ===========================
@@ -907,18 +800,111 @@ button {
   color: #60322e;
 }
 
-.schedule-section-gap {
-  margin-top: 2.5rem;
+/* ===========================
+   Data Tables
+=========================== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f363d;
+  font-size: 1rem;
+  text-align: left;
 }
 
-.general-conference .ui.table td,
-.general-conference .ui.table th {
-  color: #1f363d;
+.data-table th {
+  padding: 0.75rem 0.8rem;
+  font-weight: 700;
+  border-bottom: 2px solid #e1d8ca;
+}
+
+.data-table td {
+  padding: 0.75rem 0.8rem;
+  border-bottom: 1px solid #e8e1d1;
+  vertical-align: top;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table .schedule-link {
+  display: inline-flex;
+  padding: 0.15rem;
 }
 
 .schedule-row-current td {
-  background-color: #f5f0e8 !important;
-  font-weight: bold !important;
+  background-color: #f5f0e8;
+  font-weight: bold;
+}
+
+/* On phones, show each table row as its own small card */
+@media (max-width: 600px) {
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table tr {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #e4dfd5;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 8px rgba(31, 54, 61, 0.04);
+  }
+
+  .data-table td,
+  .data-table tbody tr:last-child td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #efe9dd;
+    background: none;
+  }
+
+  .data-table td:last-child,
+  .data-table tbody tr:last-child td:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8a4742;
+  }
+
+  /* A row's first cell (class name) becomes the card's heading */
+  .data-table tbody tr td:empty {
+    display: none;
+  }
+
+  .data-table tbody tr td.data-table-title {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #8a4742;
+  }
+
+  .data-table tbody tr td.data-table-title::before {
+    content: none;
+  }
+
+  .schedule-row-current {
+    border-left: 4px solid #8a4742 !important;
+  }
 }
 
 .schedule-link {
@@ -948,13 +934,4 @@ button {
     word-break: break-word;
   }
 
-
-  .general-conference {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .conference-center > .general-conference {
-    width: 100%;
-  }
 }

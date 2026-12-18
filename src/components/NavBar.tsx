@@ -35,6 +35,10 @@ const NavBar = () => {
     };
   }, []);
 
+  // Only open on hover for devices with a real mouse; on touch screens a tap
+  // fires mouseenter followed by click, which would open then immediately close.
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const activitiesActive = location.pathname.startsWith('/activities');
 
   return (
@@ -71,8 +75,8 @@ const NavBar = () => {
           <li
             ref={dropdownRef}
             className={`navbar-dropdown${dropdownOpen ? ' open' : ''}`}
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
+            onMouseEnter={() => canHover() && setDropdownOpen(true)}
+            onMouseLeave={() => canHover() && setDropdownOpen(false)}
           >
             <button
               className={`navbar-dropdown-toggle${activitiesActive ? ' active' : ''}`}

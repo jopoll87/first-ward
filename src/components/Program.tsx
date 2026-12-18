@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Icon } from 'semantic-ui-react';
 import { MeetingData, PROGRAMS } from '../data/SacramentMeetingData';
 
@@ -47,8 +48,8 @@ const Program = () => {
             <ProgramRow label='Ward Business' value={program.conducting} />
           </div>
           <p className='program-note'>
-            Additional ward news and calendar items can be found under the{' '}
-            <strong>Upcoming Activities</strong> tab.
+            Additional ward news and calendar items can be found on the{' '}
+            <Link to='/activities'>Activities</Link> page.
           </p>
 
           <div className='program-section-divider'>✦ Sacrament ✦</div>

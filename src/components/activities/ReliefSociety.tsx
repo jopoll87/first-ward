@@ -20,9 +20,9 @@ const ReliefSociety = () => {
             <h3 className='info-section-header'>Meeting Info</h3>
             <InfoRow label='Class Time' value='10:05 AM – 10:30 AM' />
             <InfoRow label='Location' value='Relief Society Room' />
-            <p className='activity-note'>
+            {/* <p className='activity-note'>
               Please note that some weeks have 2 talks assigned for discussion.
-            </p>
+            </p> */}
           </section>
         </div>
       </div>

@@ -1,4 +1,6 @@
-import { Icon } from 'semantic-ui-react';
+import { Link } from 'react-router-dom';
+import { YouTubeIcon } from './Icons';
+import { parseProgramDate, startOfToday } from '../utils/dates';
 import { MeetingData, PROGRAMS } from '../data/SacramentMeetingData';
 
 type ProgramRowProps = { label: string; value: string };
@@ -10,10 +12,37 @@ const ProgramRow = ({ label, value }: ProgramRowProps) => (
   </div>
 );
 
+// Show a program through the end of its Sunday, then drop it. Programs whose
+// date can't be read are kept so a typo never hides one by accident.
+const getUpcomingPrograms = (programs: MeetingData[]): MeetingData[] => {
+  const today = startOfToday();
+  return programs.filter(program => {
+    const date = parseProgramDate(program.date);
+    return date === null || date >= today;
+  });
+};
+
 const Program = () => {
+  const upcoming = getUpcomingPrograms(PROGRAMS);
+
+  if (upcoming.length === 0) {
+    return (
+      <div className='program-wrapper'>
+        <div className='info program-empty'>
+          <h2>Sacrament Meeting</h2>
+          <p>
+            The program for the next Sunday hasn't been posted yet. Please check
+            back later in the week.
+          </p>
+          <p>Sacrament meeting is held every Sunday from 8:30 AM – 9:30 AM.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className='program-wrapper'>
-      {PROGRAMS.map((program: MeetingData) => (
+      {upcoming.map((program: MeetingData) => (
         <div key={program.id} className='program-card'>
 
           <div className='program-header'>
@@ -29,7 +58,7 @@ const Program = () => {
                   rel='noopener noreferrer'
                   aria-label='Watch Live Stream on YouTube'
                 >
-                  <Icon name='youtube' color='red' size='large' />
+                  <YouTubeIcon />
                   <span>Watch Live Stream</span>
                 </a>
               </div>
@@ -47,8 +76,8 @@ const Program = () => {
             <ProgramRow label='Ward Business' value={program.conducting} />
           </div>
           <p className='program-note'>
-            Additional ward news and calendar items can be found under the{' '}
-            <strong>Upcoming Activities</strong> tab.
+            Additional ward news and calendar items can be found on the{' '}
+            <Link to='/activities'>Activities</Link> page.
           </p>
 
           <div className='program-section-divider'>✦ Sacrament ✦</div>

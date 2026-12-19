@@ -1,23 +1,35 @@
 import InfoRow from '../InfoRow';
 
+const LOCAL_MISSIONARIES = [
+  { calling: 'Mission Leader', name: 'Bruce Browning' },
+  { calling: 'Ward Missionary', name: 'Mandie Bentley' },
+  { calling: 'Ward Missionary', name: 'Diane Ford' },
+  { calling: 'Ward Missionary', name: 'Kelly Olson' },
+  { calling: 'Ward Missionary', name: 'Reed Poll' },
+  { calling: 'Youth Ward Missionary', name: 'Brooke Bench' },
+  { calling: 'Youth Ward Missionary', name: 'Sylvie Keetch' },
+  { calling: 'Youth Ward Missionary', name: 'Halley Miller' },
+];
+
 const WardMission = () => {
   return (
     <div className='activities'>
-      <h2>Ward Mission</h2>
+      <h2 className='activity-page-title'>Ward Mission</h2>
 
-      <h3 className='info-section-header'>Local Missionaries</h3>
-      <InfoRow label='Mission Leader' value='Bruce Browning' />
-      <InfoRow label='Ward Missionary' value='Mandie Bentley' />
-      <InfoRow label='Ward Missionary' value='Diane Ford' />
-      <InfoRow label='Ward Missionary' value='Kelly Olson' />
-      <InfoRow label='Ward Missionary' value='Reed Poll' />
-      <InfoRow label='Youth Ward Missionary' value='Brooke Bench' />
-      <InfoRow label='Youth Ward Missionary' value='Sylvie Keetch' />
-      <InfoRow label='Youth Ward Missionary' value='Halley Miller' />
+      <div className='activity-panels'>
+        <section className='activity-panel'>
+          <h3 className='info-section-header'>Local Missionaries</h3>
+          {LOCAL_MISSIONARIES.map(({ calling, name }) => (
+            <InfoRow key={name} label={calling} value={name} />
+          ))}
+        </section>
 
-      <h3 className='info-section-header'>Fulltime Missionaries</h3>
-      <InfoRow label='Missionaries' value='Elder Misseldine & Elder Jeppsen' />
-      <InfoRow label='Contact' value='(801) 651-8961' />
+        <section className='activity-panel'>
+          <h3 className='info-section-header'>Full-time Missionaries</h3>
+          <InfoRow label='Missionaries' value='Elder Misseldine & Elder Jeppsen' />
+          <InfoRow label='Contact' value={<a href='tel:+18016518961'>(801) 651-8961</a>} />
+        </section>
+      </div>
     </div>
   );
 };

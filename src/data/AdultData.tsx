@@ -27,7 +27,7 @@ export const BISHOPRIC = [
   },
   {
     id: 5,
-    calling: 'Ward AssistantExecutive Secretary',
+    calling: 'Ward Assistant Executive Secretary',
     name: 'Steve Hyer',
   },
   { 

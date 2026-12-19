@@ -1,56 +1,42 @@
-import React from 'react';
-import Header from './components/Header';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import NavBar from './components/NavBar';
 import Footer from './components/Footer';
-import Button from './components/Button';
+import RouteEffects from './components/RouteEffects';
+import Home from './components/Home';
 import GeneralInfo from './components/GeneralInfo';
 import Program from './components/Program';
 import Activities from './components/Activities';
-
-type Section = 'generalInfo' | 'program' | 'activities';
+import SundaySchool from './components/activities/SundaySchool';
+import EldersQuorum from './components/activities/EldersQuorum';
+import ReliefSociety from './components/activities/ReliefSociety';
+import AaronicPriesthood from './components/activities/AaronicPriesthood';
+import YoungWomen from './components/activities/YoungWomen';
+import Primary from './components/activities/Primary';
+import WardMission from './components/activities/WardMission';
 
 function App() {
-  const [activeSection, setActiveSection] = React.useState<Section | null>(null);
-
-  const handleSection = (name: Section) =>
-    setActiveSection(prev => (prev === name ? null : name));
-
   return (
     <>
+      <RouteEffects />
       <header>
-        <Header />
+        <NavBar />
       </header>
       <main>
-        <div className='main-buttons' role='tablist'>
-          <div>
-            <Button
-              buttonName='General Info'
-              handleClick={() => handleSection('generalInfo')}
-              isActive={activeSection === 'generalInfo'}
-              ariaControls='main-section-content'
-            />
-          </div>
-          <div>
-            <Button
-              buttonName='Sacrament Meeting Program'
-              handleClick={() => handleSection('program')}
-              isActive={activeSection === 'program'}
-              ariaControls='main-section-content'
-            />
-          </div>
-          <div>
-            <Button
-              buttonName='Upcoming Activities'
-              handleClick={() => handleSection('activities')}
-              isActive={activeSection === 'activities'}
-              ariaControls='main-section-content'
-            />
-          </div>
-        </div>
-        <div id='main-section-content' role='tabpanel' tabIndex={0}>
-          {activeSection === 'generalInfo' && <GeneralInfo />}
-          {activeSection === 'program' && <Program />}
-          {activeSection === 'activities' && <Activities />}
-        </div>
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/info' element={<GeneralInfo />} />
+          <Route path='/program' element={<Program />} />
+          <Route path='/activities' element={<Activities />}>
+            <Route path='sunday-school' element={<SundaySchool />} />
+            <Route path='elders-quorum' element={<EldersQuorum />} />
+            <Route path='relief-society' element={<ReliefSociety />} />
+            <Route path='aaronic-priesthood' element={<AaronicPriesthood />} />
+            <Route path='young-women' element={<YoungWomen />} />
+            <Route path='primary' element={<Primary />} />
+            <Route path='ward-mission' element={<WardMission />} />
+          </Route>
+          <Route path='*' element={<Navigate to='/' replace />} />
+        </Routes>
       </main>
       <footer>
         <Footer />

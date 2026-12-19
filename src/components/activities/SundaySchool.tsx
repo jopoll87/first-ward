@@ -7,29 +7,35 @@ const SundaySchool = () => {
     'https://www.churchofjesuschrist.org/study/come-follow-me?lang=eng';
 
   return (
-    <div className='activities'>
-      <h2>Sunday School</h2>
+    <>
+      <div className='activities'>
+        <h2 className='activity-page-title'>Sunday School</h2>
 
-      <h3 className='info-section-header'>Presidency</h3>
-      {SUNDAYSCHOOLPRESIDENCY.map(({ id, calling, name }) => (
-        <InfoRow key={id} label={calling} value={name} />
-      ))}
+        <div className='activity-panels'>
+          <section className='activity-panel'>
+            <h3 className='info-section-header'>Presidency</h3>
+            {SUNDAYSCHOOLPRESIDENCY.map(({ id, calling, name }) => (
+              <InfoRow key={id} label={calling} value={name} />
+            ))}
+          </section>
 
-      <h3 className='info-section-header'>Meeting Info</h3>
-      <InfoRow label='Class Time' value='9:35 AM – 10:00 AM' />
+          <section className='activity-panel'>
+            <h3 className='info-section-header'>Meeting Info</h3>
+            <InfoRow label='Class Time' value='9:35 AM – 10:00 AM' />
+            <p className='activity-note'>
+              Lesson resources can be found at the{' '}
+              <a href={comeFollowMe} target='_blank' rel='noopener noreferrer'>
+                Come Follow Me
+              </a>{' '}
+              webpage. Direct links to weekly lessons are available in the
+              Teaching Schedule below.
+            </p>
+          </section>
+        </div>
+      </div>
 
-      <p className='activity-note'>
-        Lesson resources can be found at the{' '}
-        <a href={comeFollowMe} target='_blank' rel='noopener noreferrer'>
-          Come Follow Me
-        </a>{' '}
-        webpage. Direct links to weekly lessons are available in the Teaching
-        Schedule.
-      </p>
-
-      <h3 className='info-section-header'>Teaching Schedule</h3>
       <SSTeachingSchedule />
-    </div>
+    </>
   );
 };
 

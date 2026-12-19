@@ -50,13 +50,13 @@ export const PRIMARYCLASSES = [
   {
     id: 3,
     course: 'CTR 6',
-    teachers: 'Matti & Cam Miller',
+    teachers: 'Kasey & Matti Short',
     classroom: 'Classroom 17',
   },
   {
     id: 4,
     course: 'Valiant 7',
-    teachers: 'Jon & Jess Poll',
+    teachers: 'Holly MacDougall & Halle Shupe',
     classroom: 'Classroom 3',
   },
   {

@@ -56,17 +56,17 @@ export const ELDERSQUORUMPRESIDENCY = [
   {
     id: 2,
     calling: '1st Counselor',
-    name: 'Chase Poll',
+    name: 'Adam Jacobson',
   },
   {
     id: 3,
     calling: '2nd Counselor',
-    name: 'AJ Colby',
+    name: 'Derek Funk',
   },
   {
     id: 4,
     calling: 'Secretary',
-    name: 'Steve Decker',
+    name: 'Chris Keller',
   },
 ];
 
@@ -79,7 +79,7 @@ export const RELIEFSOCIETYPRESIDENCY = [
   {
     id: 2,
     calling: '1st Counselor',
-    name: 'Conya Pacheco',
+    name: 'Stacey Nielson',
   },
   {
     id: 3,
@@ -89,6 +89,6 @@ export const RELIEFSOCIETYPRESIDENCY = [
   {
     id: 4,
     calling: 'Secretary',
-    name: 'Allison Hurst',
+    name: 'Conya Pacheco',
   },
 ];

@@ -105,17 +105,17 @@ export const PRIESTSQUORUMPRESIDENCY = [
   {
     id: 2,
     calling: 'Quorum 1st Assistant',
-    name: 'Nathan Dickson',
+    name: 'Nick Hadley',
   },
   {
     id: 3,
     calling: 'Quorum 2nd Assistant',
-    name: 'Nick Hadley',
+    name: 'Finlay MacDougall',
   },
   {
     id: 4,
     calling: 'Quorum Secretary',
-    name: 'Finlay MacDougall',
+    name: 'Lance Esplin',
   }
 ]
 
@@ -123,22 +123,22 @@ export const TEACHERSQUORUMPRESIDENCY = [
   {
     id: 1,
     calling: 'Quorum President',
-    name: 'Crosby Day',
+    name: 'Connor O\'Driscoll',
   },
   {
     id: 2,
     calling: 'Quorum 1st Counselor',
-    name: 'Jason Gustafson',
+    name: 'Michael Draney',
   },
   {
     id: 3,
     calling: 'Quorum 2nd Counselor',
-    name: 'Parker Miller',
+    name: 'Ewan MacDougall',
   },
   {
     id: 4,
     calling: 'Quorum Secretary',
-    name: 'Ewan MacDougall',
+    name: 'Cache Jeppsen',
   }
 ]
 
@@ -146,17 +146,17 @@ export const DEACONSQUORUMPRESIDENCY = [
   {
     id: 1,
     calling: 'Quorum President',
-    name: 'James Talbot',
+    name: 'Greyson Poll',
   },
   {
     id: 2,
     calling: 'Quorum 1st Counselor',
-    name: 'Henrik Olson',
+    name: 'Rory Baldwin',
   },
   {
     id: 3,
     calling: 'Quorum 2nd Counselor',
-    name: 'Rory Baldwin',
+    name: 'Franklin Decker',
   },
   {
     id: 4,
